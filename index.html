@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1224">
+<meta name="description" content="Abhay Education 2027 - Personal Study App">
+<title>Abhay Education 2027</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <h2>🎓 Abhay Education</h2>
+    <small>MISSION 2027</small>
+  </div>
+  <button id="themeBtn">🌙</button>
+</header>
+
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+  <button data-page="home">🏠 Home</button>
+  <button data-page="subjects">📚 Subjects</button>
+  <button data-page="notes">📝 Notes</button>
+  <button data-page="tasks">✅ Tasks</button>
+  <button data-page="timetable">📅 Time Table</button>
+  <button data-page="videos">▶ Videos</button>
+  <button data-page="documents">📁 Documents</button>
+  <button data-page="progress">📊 Progress</button>
+  <button data-page="profile">👤 Profile</button>
+  <button data-page="backup">💾 Backup & Restore</button>
+</nav>
+
+<main id="content">
+  <section id="home" class="page active">
+    <h1>Welcome to Abhay Education 2027</h1>
+    <p>आपकी पढ़ाई, आपका लक्ष्य, आपकी सफलता।</p>
+    <div class="cards">
+      <div class="card"><h3>📚 Subjects</h3><strong id="subjectCount">4</strong></div>
+      <div class="card"><h3>📝 Notes</h3><strong id="noteCount">0</strong></div>
+      <div class="card"><h3>✅ Tasks</h3><strong id="taskCount">0</strong></div>
+      <div class="card"><h3>📊 Progress</h3><strong id="progressCount">0%</strong></div>
+    </div>
+    <h2>My Subjects</h2>
+    <div id="homeSubjects" class="cards"></div>
+  </section>
+
+  <section id="subjects" class="page">
+    <h1>📚 My Subjects</h1>
+    <div class="form">
+      <input id="subjectInput" placeholder="नया Subject नाम लिखें">
+      <button id="addSubject">+ Add Subject</button>
+    </div>
+    <div id="subjectList"></div>
+  </section>
+
+  <section id="notes" class="page">
+    <h1>📝 My Notes</h1>
+    <input id="noteTitle" placeholder="Note का नाम">
+    <textarea id="noteText" placeholder="अपने Notes यहाँ लिखें"></textarea>
+    <button id="saveNote">Save Note</button>
+    <div id="notesList"></div>
+  </section>
+
+  <section id="tasks" class="page">
+    <h1>✅ My Tasks</h1>
+    <div class="form">
+      <input id="taskInput" placeholder="आज का Task लिखें">
+      <button id="addTask">Add Task</button>
+    </div>
+    <div id="tasksList"></div>
+  </section>
+
+  <section id="timetable" class="page">
+    <h1>📅 My Time Table</h1>
+    <input id="timeSubject" placeholder="Subject">
+    <input id="timeSlot" placeholder="समय जैसे 6:00 - 7:00">
+    <select id="timeDay">
+      <option>Monday</option><option>Tuesday</option>
+      <option>Wednesday</option><option>Thursday</option>
+      <option>Friday</option><option>Saturday</option>
+      <option>Sunday</option>
+    </select>
+    <button id="addTime">Add Time Table</button>
+    <div id="timeList"></div>
+  </section>
+
+  <section id="videos" class="page">
+    <h1>▶ Study Videos</h1>
+    <input id="videoTitle" placeholder="Video का नाम">
+    <input id="videoUrl" placeholder="YouTube Video Link">
+    <button id="addVideo">Add Video</button>
+    <div id="videoList"></div>
+  </section>
+
+  <section id="documents" class="page">
+    <h1>📁 Documents</h1>
+    <p>अपने PDF और अन्य पढ़ाई के दस्तावेज यहाँ जोड़ें।</p>
+    <input type="file" id="documentFile" accept=".pdf,.doc,.docx,.txt" multiple>
+    <div id="documentList"></div>
+  </section>
+
+  <section id="progress" class="page">
+    <h1>📊 Study Progress</h1>
+    <h2 id="progressText">0% Completed</h2>
+    <div class="progressBar"><div id="progressFill"></div></div>
+    <p>पूरे किए गए Tasks के आधार पर Progress दिखाई जाएगी।</p>
+  </section>
+
+  <section id="profile" class="page">
+    <h1>👤 My Profile</h1>
+    <img id="profileImage" alt="Profile Photo">
+    <input type="file" id="photoInput" accept="image/*">
+    <input id="profileName" placeholder="अपना नाम">
+    <button id="saveProfile">Save Profile</button>
+  </section>
+
+  <section id="backup" class="page">
+    <h1>💾 Backup & Restore</h1>
+    <p>अपने ऐप का डेटा सुरक्षित रखने के लिए Backup डाउनलोड करें।</p>
+    <button id="exportData">Download Backup</button>
+    <p>पहले से सेव Backup वापस लाने के लिए:</p>
+    <input type="file" id="importFile" accept=".json">
+    <button id="importData">Restore Backup</button>
+  </section>
+</main>
+</div>
+
+<footer>© 2027 Abhay Education | Learn • Practice • Succeed</footer>
+
+<script src="./app.js"></script>
+</body>
+</html>
